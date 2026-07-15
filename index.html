@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشغل الأفلام السريع 🍿</title>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .player-container {
+            width: 90%;
+            max-width: 800px;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        video {
+            width: 100%;
+            display: block;
+        }
+        h2 {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="player-container">
+        <video id="video-player" controls autoplay poster="https://via.placeholder.com/800x450/000000/FFFFFF?text=Loading+Movie...">
+            <source id="video-source" src="" type="video/mp4">
+            متصفحك لا يدعم تشغيل هذا الفيديو.
+        </video>
+    </div>
+
+    <h2 id="movie-title">جاري تحميل الفيلم...</h2>
+    <p id="movie-quality">الجودة: --</p>
+
+    <script>
+        // دالة لقراءة البيانات المرسلة في الرابط (Query Parameters)
+        const urlParams = new URLSearchParams(window.location.search);
+        const videoUrl = urlParams.get('url');
+        const movieName = urlParams.get('title') || 'فيلم غير معروف';
+        const quality = urlParams.get('quality') || 'HD';
+
+        // تحديث معلومات الصفحة وتشغيل الفيديو
+        if (videoUrl) {
+            document.getElementById('video-source').src = videoUrl;
+            document.getElementById('video-player').load();
+            document.getElementById('movie-title').textContent = decodeURIComponent(movieName);
+            document.getElementById('movie-quality').textContent = "الجودة المختارة: " + quality;
+        } else {
+            document.getElementById('movie-title').textContent = "❌ خطأ: لم يتم تزويد رابط للفيديو!";
+        }
+    </script>
+</body>
+</html>
